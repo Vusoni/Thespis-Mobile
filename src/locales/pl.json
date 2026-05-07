@@ -1,0 +1,34 @@
+{
+  "app.name": "Thespis",
+  "app.tagline": "Teatr w Polsce, kuratorsko",
+
+  "auth.signIn.title": "Zaloguj się",
+  "auth.signIn.subtitle": "Wpisz email — wyślemy Ci magiczny link.",
+  "auth.signIn.email.label": "Email",
+  "auth.signIn.email.placeholder": "ty@example.com",
+  "auth.signIn.email.invalid": "Nieprawidłowy adres email.",
+  "auth.signIn.cta": "Wyślij magiczny link",
+  "auth.signIn.error": "Nie udało się wysłać linku. Spróbuj jeszcze raz.",
+  "auth.magicLink.title": "Sprawdź skrzynkę",
+  "auth.magicLink.subtitle": "Wysłaliśmy link na {email}. Kliknij, by się zalogować.",
+  "auth.magicLink.resend": "Wyślij ponownie",
+
+  "tabs.thisWeek": "Ten tydzień",
+  "tabs.browse": "Przeglądaj",
+  "tabs.me": "Ja",
+
+  "thisWeek.header": "Ten tydzień w Warszawie",
+  "thisWeek.subtitle": "Wybór redakcji",
+  "thisWeek.empty.title": "W tym tygodniu nic nie wybraliśmy",
+  "thisWeek.empty.subtitle": "Zajrzyj w czwartek wieczorem.",
+  "thisWeek.error.title": "Coś poszło nie tak",
+  "thisWeek.error.cta": "Spróbuj ponownie",
+  "thisWeek.forYouIf": "Dla Ciebie, jeśli…",
+
+  "browse.placeholder": "Wkrótce — pełna lista spektakli na 60 dni do przodu.",
+  "me.placeholder": "Wkrótce — Twój profil i logi spektakli.",
+
+  "common.loading": "Ładowanie…",
+  "common.retry": "Spróbuj ponownie",
+  "common.cancel": "Anuluj"
+}
