@@ -45,8 +45,8 @@ from v, (values
     array['eksperyment','dramat']::text[], 90,
     'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=80',
     'L8DSF8M{00xu~qj[D%ay9F4nIUog', 'https://trwarszawa.pl/apokalipsa')
-) as s(slug, title, synopsis, director, genre, duration, image, blur, url)
-where v.slug = s.slug
+) as s(venue_slug, slug, title, synopsis, director, genre, duration, image, blur, url)
+where v.slug = s.venue_slug
 on conflict (venue_id, slug) do nothing;
 
 -- Performances: one upcoming weekend slot per show.

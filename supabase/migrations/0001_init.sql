@@ -45,7 +45,7 @@ create table shows (
   title_en            text,
   synopsis_pl         text,
   director            text,
-  cast                text[],
+  cast_members        text[],
   genre               text[] not null default '{}',
   duration_min        int,
   language            text not null default 'pl',
@@ -57,12 +57,24 @@ create table shows (
   external_info_url   text,
   created_at          timestamptz not null default now(),
   updated_at          timestamptz not null default now(),
-  unique (venue_id, slug),
-  constraint shows_genre_valid check (
-    genre <@ (select array_agg(slug) from show_genres)
-  )
+  unique (venue_id, slug)
 );
 create index shows_venue_idx on shows(venue_id);
+
+-- Validate genre slugs against show_genres (CHECK can't use subqueries).
+create or replace function check_show_genre_valid() returns trigger as $$
+begin
+  if new.genre is not null
+     and not (new.genre <@ (select array_agg(slug) from show_genres)) then
+    raise exception 'invalid genre slug in %; must come from show_genres', new.genre;
+  end if;
+  return new;
+end;
+$$ language plpgsql;
+
+create trigger shows_genre_valid_check
+  before insert or update on shows
+  for each row execute procedure check_show_genre_valid();
 
 create table performances (
   id            uuid primary key default uuid_generate_v4(),

@@ -38,15 +38,19 @@ async function expectInsertBlocked(label: string) {
   else console.info(`✓ ${label}`);
 }
 
-await expectReadable('anon can read cities', 'cities');
-await expectReadable('anon can read editorial_picks', 'editorial_picks');
-await expectEmpty('anon cannot read users', 'users');
-await expectEmpty('anon cannot read user_show_logs', 'user_show_logs');
-await expectInsertBlocked('anon cannot insert into shows');
+async function main() {
+  await expectReadable('anon can read cities', 'cities');
+  await expectReadable('anon can read editorial_picks', 'editorial_picks');
+  await expectEmpty('anon cannot read users', 'users');
+  await expectEmpty('anon cannot read user_show_logs', 'user_show_logs');
+  await expectInsertBlocked('anon cannot insert into shows');
 
-if (failures.length) {
-  console.error('\n❌ RLS check failed:');
-  for (const f of failures) console.error(`  - ${f}`);
-  process.exit(1);
+  if (failures.length) {
+    console.error('\n❌ RLS check failed:');
+    for (const f of failures) console.error(`  - ${f}`);
+    process.exit(1);
+  }
+  console.info('\n✅ RLS check passed');
 }
-console.info('\n✅ RLS check passed');
+
+main();
