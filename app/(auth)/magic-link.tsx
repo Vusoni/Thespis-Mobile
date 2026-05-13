@@ -12,10 +12,10 @@ export default function MagicLinkScreen() {
   return (
     <Screen>
       <View className="flex-1 px-edge justify-center gap-4">
-        <Text variant="micro" className="text-accent">
+        <Text variant="micro" className="text-primary">
           {t('app.name').toUpperCase()}
         </Text>
-        <Text variant="display">{t('auth.magicLink.title')}</Text>
+        <Text variant="h2">{t('auth.magicLink.title')}</Text>
         <Text variant="bodyLg" className="text-inkMuted">
           {t('auth.magicLink.subtitle', { email: email ?? '' })}
         </Text>
