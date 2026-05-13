@@ -8,11 +8,12 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: tokens.colors.accent,
-        tabBarInactiveTintColor: tokens.colors.inkSubtle,
+        tabBarActiveTintColor: tokens.colors.primary,
+        tabBarInactiveTintColor: tokens.colors.inkMuted,
         tabBarStyle: {
           backgroundColor: tokens.colors.paper,
           borderTopColor: tokens.colors.line,
+          borderTopWidth: 1,
           height: 84,
           paddingTop: 8,
         },
@@ -26,7 +27,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: t('tabs.thisWeek'),
+          title: t('tabs.feed'),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="sparkles-outline" size={size} color={color} />
           ),
@@ -37,7 +38,7 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.browse'),
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="search-outline" size={size} color={color} />
+            <Ionicons name="map-outline" size={size} color={color} />
           ),
         }}
       />
