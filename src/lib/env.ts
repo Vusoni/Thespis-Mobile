@@ -35,4 +35,10 @@ export const env = {
     key: optional(process.env.EXPO_PUBLIC_POSTHOG_KEY),
     host: process.env.EXPO_PUBLIC_POSTHOG_HOST ?? 'https://eu.i.posthog.com',
   },
+  ticketmaster: {
+    apiKey: optional(process.env.EXPO_PUBLIC_TICKETMASTER_KEY),
+  },
+  revenuecat: {
+    apiKey: optional(process.env.EXPO_PUBLIC_REVENUECAT_KEY),
+  },
 };
