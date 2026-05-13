@@ -6,54 +6,66 @@ import { Text } from './Text';
 cssInterop(Pressable, { className: 'style' });
 cssInterop(View, { className: 'style' });
 
-type Variant = 'primary' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
+type Size = 'sm' | 'md';
 
-const variantClass: Record<Variant, { container: string; label: string }> = {
-  primary: {
-    container: 'bg-ink active:bg-surface',
-    label: 'text-paper',
-  },
-  ghost: {
-    container: 'bg-transparent border border-line active:bg-line/40',
-    label: 'text-ink',
-  },
+const containerClass: Record<Variant, string> = {
+  primary: 'bg-primary active:bg-primaryMuted',
+  secondary: 'bg-surface2 active:bg-line',
+  ghost: 'bg-transparent border border-primary active:bg-primary/10',
+  danger: 'bg-danger active:opacity-90',
+};
+
+const labelClass: Record<Variant, string> = {
+  primary: 'text-paper',
+  secondary: 'text-ink',
+  ghost: 'text-primary',
+  danger: 'text-ink',
+};
+
+const sizeClass: Record<Size, string> = {
+  sm: 'h-10 px-4',
+  md: 'h-12 px-6',
 };
 
 export type ButtonProps = Omit<PressableProps, 'children'> & {
   label: string;
   variant?: Variant;
+  size?: Size;
   loading?: boolean;
+  fullWidth?: boolean;
   className?: string;
 };
 
 export function Button({
   label,
   variant = 'primary',
+  size = 'md',
   loading = false,
+  fullWidth = false,
   disabled,
   onPress,
   className,
   ...rest
 }: ButtonProps) {
-  const styles = variantClass[variant];
   const isDisabled = disabled || loading;
   return (
     <Pressable
       accessibilityRole="button"
       disabled={isDisabled}
       onPress={(e) => {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+        if (!isDisabled) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
         onPress?.(e);
       }}
-      className={`h-12 px-6 rounded-full items-center justify-center ${styles.container} ${
-        isDisabled ? 'opacity-50' : ''
-      } ${className ?? ''}`}
+      className={`${sizeClass[size]} rounded-full items-center justify-center ${
+        containerClass[variant]
+      } ${fullWidth ? 'self-stretch' : ''} ${isDisabled ? 'opacity-50' : ''} ${className ?? ''}`}
       {...rest}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'primary' ? '#FAF7F2' : '#0B0B0C'} />
+        <ActivityIndicator color={variant === 'primary' ? '#0D0D0D' : '#F5F0E8'} />
       ) : (
-        <Text variant="body" className={`font-sans ${styles.label}`}>
+        <Text variant="button" className={labelClass[variant]}>
           {label}
         </Text>
       )}
